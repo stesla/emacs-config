@@ -61,6 +61,3 @@
 ;; I use these all the time, enable them by default.
 (put 'upcase-region 'disabled nil)
 (put 'narrow-to-region 'disabled nil)
-
-;; Display line numbers only when in programming modes
-(add-hook 'prog-mode-hook 'display-line-numbers-mode)

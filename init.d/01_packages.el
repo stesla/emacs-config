@@ -26,3 +26,9 @@
          (lisp-interaction-mode . enable-paredit-mode)
          (scheme-mode . enable-paredit-mode)))
 
+(use-package breadcrumb
+  :vc (:fetcher github :repo joaotavora/breadcrumb)
+  :init (breadcrumb-mode))
+
+(use-package yaml-mode
+  :ensure t)
