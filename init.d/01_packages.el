@@ -1,17 +1,28 @@
-(setq package-archives
-      '(("gnu" . "http://elpa.gnu.org/packages/")
-        ("marmalade" . "http://marmalade-repo.org/packages/")
-        ("Tromey" . "http://tromey.com/elpa/")))
+(require 'package)
 
-(package-initialize)
+(add-to-list 'package-archives
+      '("melpa" . "https://melpa.org/packages/"))
 
-(defvar st-required-packages '(clojure-mode
-                               color-theme
-                               magit
-                               paredit
-                               slime))
+(unless package-archive-contents
+  (package-refresh-contents))
 
-(dolist (package st-required-packages)
-  (when (not (package-installed-p package))
-    (package-refresh-contents)
-    (package-install package)))
+(unless (package-installed-p 'vc-use-package)
+  (package-vc-install "https://github.com/slotThe/vc-use-package"))
+(require 'vc-use-package)
+
+(use-package ef-themes
+  :ensure t
+  :config
+  (modus-themes-load-theme 'ef-dream))
+
+(use-package magit
+  :ensure t
+  :bind (("C-c g" . magit-status)))
+
+(use-package paredit
+  :ensure t
+  :hook ((emacs-lisp-mode . enable-paredit-mode)
+         (lisp-mode . enable.paredit-mode)
+         (lisp-interaction-mode . enable-paredit-mode)
+         (scheme-mode . enable-paredit-mode)))
+

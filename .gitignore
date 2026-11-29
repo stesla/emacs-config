@@ -19,3 +19,6 @@ history
 elpa
 swank
 init.d/local.el
+eln-cache/
+projects
+recentf

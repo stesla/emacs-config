@@ -3,6 +3,3 @@
   (setenv "PATH" path)
   (setq exec-path (split-string path ":")))
 
-
-(let ((path (shell-command-to-string "/bin/bash --login -c 'echo -n \"$DYLD_LIBRARY_PATH\"'")))
-  (setenv "DYLD_LIBRARY_PATH" path))
