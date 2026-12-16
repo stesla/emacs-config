@@ -6,15 +6,24 @@
   (interactive)
   (setq show-trailing-whitespace nil))
 
+(defun st-disable-whitespace-by-filename ()
+  "Some open source projects have trailing whitespace everywhere and I don't want
+   to have to disable it every time I open a file."
+  (let ((name (buffer-file-name)))
+    (if (or (string-match "aresmush" name)
+            (string-match "ares-webportal" name))
+        (st-hide-trailing-whitespace))))
+
+(add-hook 'find-file-hook 'st-disable-whitespace-by-filename)
+
 (mapc (lambda (mode-hook)
         (add-hook mode-hook 'st-hide-trailing-whitespace))
-      '(Buffer-menu-mode-hook text-mode-hook
-        custom-mode-hook term-mode-hook Info-mode-hook
-        comint-mode-hook buffer-menu-mode-hook apropos-mode-hook
-        tooltip-show-hook gnus-article-mode-hook mail-mode-hook
-        gnus-summary-mode-hook message-mode-hook gnus-group-mode-hook
-        eshell-mode-hook w3-mode-hook w3m-mode-hook help-modeq erc-mode
-        twittering-mode-hook))
+      '(Buffer-menu-mode-hook
+        text-mode-hook custom-mode-hook term-mode-hook Info-mode-hook
+        comint-mode-hook buffer-menu-mode-hook apropos-mode-hook tooltip-show-hook
+        gnus-article-mode-hook mail-mode-hook gnus-summary-mode-hook message-mode-hook
+        gnus-group-mode-hook eshell-mode-hook w3-mode-hook w3m-mode-hook help-modeq
+        erc-mode twittering-mode-hook))
 
 (defun st-delete-trailing-whitespace ()
   "Delete all trailing whitespace in the current buffer."
