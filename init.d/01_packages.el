@@ -30,5 +30,8 @@
   :vc (:fetcher github :repo joaotavora/breadcrumb)
   :init (breadcrumb-mode))
 
+(use-package dockerfile-mode
+  :ensure t)
+
 (use-package yaml-mode
   :ensure t)
